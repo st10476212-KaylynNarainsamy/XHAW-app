@@ -1,9 +1,3 @@
-import { StackNavigationProp } from '@react-navigation/stack';
-type ServicesScreenNavigationProp = StackNavigationProp<any>;
-
-interface Props {
-  navigation: ServicesScreenNavigationProp;
-}
 import React from 'react';
 import {
   View,

@@ -1,46 +1,38 @@
 import React from 'react';
 import { Ionicons } from '@expo/vector-icons';
-import { 
-  View, 
-  Text, 
-  StyleSheet, 
+import {
+  View,
+  Text,
+  StyleSheet,
   TouchableOpacity,
   Linking,
-  ScrollView 
+  ScrollView
 } from 'react-native';
-export default function Contact() { // Must be default export
-  return (
-    <View>
-      <Text>Contact Screen</Text>
-    </View>
-  );
-}
 
-const Contact = () => {
+export default function Contact() {
   const handleEmailPress = () => {
-    Linking.openURL('mailto:support@example.com');
+    Linking.openURL('mailto:info@skilledhands.co.za');
   };
 
   const handlePhonePress = () => {
-    Linking.openURL('tel:+1234567890');
+    Linking.openURL('tel:+27115557890');
   };
 
   const handleWebsitePress = () => {
-    Linking.openURL('https://www.example.com');
+    Linking.openURL('https://www.skilledhands.co.za');
   };
 
   return (
     <ScrollView style={styles.container}>
       <Text style={styles.title}>Contact Us</Text>
       <Text style={styles.subtitle}>Get in touch with us</Text>
-      
-      {/* Contact Information */}
+
       <View style={styles.contactCard}>
         <Ionicons name="mail" size={24} color="#007AFF" />
         <View style={styles.contactInfo}>
           <Text style={styles.contactLabel}>Email</Text>
           <TouchableOpacity onPress={handleEmailPress}>
-            <Text style={styles.contactValue}>support@example.com</Text>
+            <Text style={styles.contactValue}>info@skilledhands.co.za</Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -50,7 +42,7 @@ const Contact = () => {
         <View style={styles.contactInfo}>
           <Text style={styles.contactLabel}>Phone</Text>
           <TouchableOpacity onPress={handlePhonePress}>
-            <Text style={styles.contactValue}>+1 (234) 567-890</Text>
+            <Text style={styles.contactValue}>+27 11 555 7890</Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -60,7 +52,7 @@ const Contact = () => {
         <View style={styles.contactInfo}>
           <Text style={styles.contactLabel}>Website</Text>
           <TouchableOpacity onPress={handleWebsitePress}>
-            <Text style={styles.contactValue}>www.example.com</Text>
+            <Text style={styles.contactValue}>www.skilledhands.co.za</Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -71,8 +63,8 @@ const Contact = () => {
           <Text style={styles.contactLabel}>Address</Text>
           <Text style={styles.contactValue}>
             123 Main Street{'\n'}
-            City, State 12345{'\n'}
-            Country
+            Johannesburg, Gauteng 2000{'\n'}
+            South Africa
           </Text>
         </View>
       </View>
@@ -85,7 +77,7 @@ const Contact = () => {
       </View>
     </ScrollView>
   );
-};
+}
 
 const styles = StyleSheet.create({
   container: {
@@ -156,5 +148,3 @@ const styles = StyleSheet.create({
     color: '#333',
   },
 });
-
-export default Contact;

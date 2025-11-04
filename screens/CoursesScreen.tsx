@@ -102,13 +102,23 @@ export default function CoursesScreen() {
     }
 
     setError('');
-    
+
     let total = selectedCourses.reduce((sum, courseId) => {
       const course = courses.find(c => c.id === courseId);
       return sum + (course?.cost || 0);
     }, 0);
 
-    
+    let discount = 0;
+    if (selectedCourses.length >= 3) {
+      discount = total * 0.1;
+      total = total - discount;
+    }
+
+    if (discount > 0) {
+      setQuoteResult(`Total: R${total.toFixed(2)} (10% discount applied: -R${discount.toFixed(2)})`);
+    } else {
+      setQuoteResult(`Total: R${total.toFixed(2)}`);
+    }
   };
 
   const resetSelection = () => {
@@ -123,7 +133,7 @@ export default function CoursesScreen() {
 
   const renderCourseCard = (course: Course) => {
     const isSelected = selectedCourses.includes(course.id);
-    
+
     return (
       <View key={course.id} style={styles.courseCard}>
         <View style={styles.courseHeader}>
@@ -135,9 +145,9 @@ export default function CoursesScreen() {
             {isSelected && <Ionicons name="checkmark" size={16} color="white" />}
           </View>
         </View>
-        
+
         <Text style={styles.courseDescription}>{course.description}</Text>
-        
+
         <View style={styles.courseDetails}>
           <Text style={styles.courseDetail}>
             <Text style={styles.bold}>Duration:</Text> {course.duration}
@@ -148,14 +158,14 @@ export default function CoursesScreen() {
         </View>
 
         <View style={styles.courseActions}>
-          <TouchableOpacity 
+          <TouchableOpacity
             style={styles.detailsButton}
             onPress={() => navigateToServiceDetail(course.serviceId)}
           >
             <Text style={styles.detailsButtonText}>View Details</Text>
           </TouchableOpacity>
-          
-          <TouchableOpacity 
+
+          <TouchableOpacity
             style={[
               styles.selectButton,
               isSelected && styles.selectButtonSelected
@@ -226,15 +236,15 @@ export default function CoursesScreen() {
         ) : null}
 
         <View style={styles.calculatorActions}>
-          <TouchableOpacity 
-            style={styles.calculateButton} 
+          <TouchableOpacity
+            style={styles.calculateButton}
             onPress={calculateQuote}
           >
             <Text style={styles.calculateButtonText}>Calculate Quote</Text>
           </TouchableOpacity>
-          
-          <TouchableOpacity 
-            style={styles.resetButton} 
+
+          <TouchableOpacity
+            style={styles.resetButton}
             onPress={resetSelection}
           >
             <Text style={styles.resetButtonText}>Reset Selection</Text>
@@ -242,7 +252,7 @@ export default function CoursesScreen() {
         </View>
 
         {quoteResult && (
-          <TouchableOpacity 
+          <TouchableOpacity
             style={styles.quoteButton}
             onPress={() => (navigation as any).navigate('Quote')}
           >

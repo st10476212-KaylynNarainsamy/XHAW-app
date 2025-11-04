@@ -39,7 +39,7 @@ export default function QuoteScreen() {
 
     setError('');
     Alert.alert('Success', 'Quote request submitted successfully!');
-    
+
     setFormData({
       name: '',
       email: '',
@@ -70,7 +70,7 @@ export default function QuoteScreen() {
           value={formData.name}
           onChangeText={(text) => updateField('name', text)}
         />
-        
+
         <TextInput
           style={styles.input}
           placeholder="Email"
@@ -79,7 +79,7 @@ export default function QuoteScreen() {
           keyboardType="email-address"
           autoCapitalize="none"
         />
-        
+
         <TextInput
           style={[styles.input, styles.multilineInput]}
           placeholder="Describe your needs"
@@ -89,9 +89,9 @@ export default function QuoteScreen() {
           numberOfLines={6}
           textAlignVertical="top"
         />
-        
+
         {error ? <Text style={styles.errorText}>{error}</Text> : null}
-        
+
         <TouchableOpacity style={styles.submitButton} onPress={handleSubmit}>
           <Text style={styles.submitButtonText}>Submit</Text>
         </TouchableOpacity>
@@ -193,7 +193,6 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
   footer: {
-    backgroundColor: '#2c3e50',
     padding: 20,
     alignItems: 'center',
     marginTop: 20,

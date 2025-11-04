@@ -1,10 +1,9 @@
-console.log('Contact component:', Contact);
 import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
-// Import all screens - ensure these files exist in the screens folder
+
 import HomeScreen from './screens/HomeScreen';
 import AboutScreen from './screens/AboutScreen';
 import ServicesScreen from './screens/ServicesScreen';
@@ -13,12 +12,11 @@ import CoursesScreen from './screens/CoursesScreen';
 import Contact from './screens/Contact';
 import QuoteScreen from './screens/QuoteScreen';
 
-
 export type RootStackParamList = {
   MainTabs: undefined;
   ServiceDetail: { service: string };
   Contact: undefined;
-  Quote: undefined;
+  Quote: { service?: string };
 };
 
 const Stack = createStackNavigator<RootStackParamList>();
@@ -39,6 +37,8 @@ function TabNavigator() {
             iconName = focused ? 'school' : 'school-outline';
           } else if (route.name === 'About') {
             iconName = focused ? 'information-circle' : 'information-circle-outline';
+          } else if (route.name === 'Contact') {
+            iconName = focused ? 'chatbubble' : 'chatbubble-outline';
           }
 
           return <Ionicons name={iconName} size={size} color={color} />;
@@ -52,7 +52,7 @@ function TabNavigator() {
       <Tab.Screen name="Services" component={ServicesScreen} />
       <Tab.Screen name="Courses" component={CoursesScreen} />
       <Tab.Screen name="About" component={AboutScreen} />
-      <Tab.Screen name='Contact' component={Contact} />
+      <Tab.Screen name="Contact" component={Contact} />
     </Tab.Navigator>
   );
 }
@@ -71,23 +71,23 @@ export default function App() {
           },
         }}
       >
-        <Stack.Screen 
-          name="MainTabs" 
-          component={TabNavigator} 
+        <Stack.Screen
+          name="MainTabs"
+          component={TabNavigator}
           options={{ headerShown: false }}
         />
-        <Stack.Screen 
-          name="ServiceDetail" 
+        <Stack.Screen
+          name="ServiceDetail"
           component={ServiceDetailScreen}
           options={{ title: 'Course Details' }}
         />
-        <Stack.Screen 
-          name="Contact" 
+        <Stack.Screen
+          name="Contact"
           component={Contact}
           options={{ title: 'Contact Us' }}
         />
-        <Stack.Screen 
-          name="Quote" 
+        <Stack.Screen
+          name="Quote"
           component={QuoteScreen}
           options={{ title: 'Get a Quote' }}
         />

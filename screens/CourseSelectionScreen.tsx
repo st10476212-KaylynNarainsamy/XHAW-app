@@ -1,4 +1,3 @@
-// screens/CourseSelectionScreen.tsx
 import React, { useState } from 'react';
 import {
   View,
@@ -6,7 +5,6 @@ import {
   TouchableOpacity,
   ScrollView,
   StyleSheet,
-  Alert
 } from 'react-native';
 
 type Course = {
@@ -25,42 +23,50 @@ export default function CourseSelectionScreen() {
     { id: 'pool_care', name: 'Pool Care Course', price: 449.99, selected: false },
     { id: 'sewing', name: 'Sewing Course', price: 329.99, selected: false },
   ]);
-  
+
   const [error, setError] = useState('');
   const [result, setResult] = useState('');
 
   const toggleCourseSelection = (courseId: string) => {
-    setCourses(prevCourses => 
+    setCourses(prevCourses =>
       prevCourses.map(course =>
-        course.id === courseId 
+        course.id === courseId
           ? { ...course, selected: !course.selected }
           : course
       )
     );
-    // Clear errors when user selects something
     if (error) setError('');
     if (result) setResult('');
   };
 
   const calculateTotal = () => {
     const selectedCourses = courses.filter(course => course.selected);
-    
-    // If no course selected (same validation as web)
+
     if (selectedCourses.length === 0) {
       setError('⚠ Please select at least one course.');
       setResult('');
       return;
     }
 
-    setError(''); // Clear error message
-    
+    setError('');
+
     let total = selectedCourses.reduce((sum, course) => sum + course.price, 0);
 
-    
+    let discount = 0;
+    if (selectedCourses.length >= 3) {
+      discount = total * 0.1;
+      total = total - discount;
+    }
+
+    if (discount > 0) {
+      setResult(`Total: R${total.toFixed(2)} (10% discount applied: -R${discount.toFixed(2)})`);
+    } else {
+      setResult(`Total: R${total.toFixed(2)}`);
+    }
   };
 
   const resetSelection = () => {
-    setCourses(prevCourses => 
+    setCourses(prevCourses =>
       prevCourses.map(course => ({ ...course, selected: false }))
     );
     setError('');
@@ -74,7 +80,6 @@ export default function CourseSelectionScreen() {
         <Text style={styles.subtitle}>Select the courses you're interested in</Text>
       </View>
 
-      {/* Course List */}
       <View style={styles.coursesContainer}>
         {courses.map(course => (
           <TouchableOpacity
@@ -99,34 +104,30 @@ export default function CourseSelectionScreen() {
         ))}
       </View>
 
-      {/* Error Message */}
       {error ? <Text style={styles.errorText}>{error}</Text> : null}
 
-      {/* Result Display */}
       {result ? (
         <View style={styles.resultContainer}>
           <Text style={styles.resultText}>{result}</Text>
         </View>
       ) : null}
 
-      {/* Action Buttons */}
       <View style={styles.buttonsContainer}>
-        <TouchableOpacity 
-          style={styles.calculateButton} 
+        <TouchableOpacity
+          style={styles.calculateButton}
           onPress={calculateTotal}
         >
           <Text style={styles.calculateButtonText}>Calculate Total</Text>
         </TouchableOpacity>
-        
-        <TouchableOpacity 
-          style={styles.resetButton} 
+
+        <TouchableOpacity
+          style={styles.resetButton}
           onPress={resetSelection}
         >
           <Text style={styles.resetButtonText}>Reset Selection</Text>
         </TouchableOpacity>
       </View>
 
-      {/* Discount Notice */}
       <View style={styles.noticeContainer}>
         <Text style={styles.noticeText}>
           💡 Get 10% discount when you select 3 or more courses!

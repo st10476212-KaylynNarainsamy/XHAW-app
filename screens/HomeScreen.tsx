@@ -5,7 +5,6 @@ import {
   TouchableOpacity,
   ScrollView,
   StyleSheet,
-  Image,
   Dimensions
 } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
@@ -60,7 +59,7 @@ export default function HomeScreen() {
         <Text style={styles.heroSubtitle}>
           Upskilling domestic workers and gardeners through affordable, high-quality training.
         </Text>
-        <TouchableOpacity 
+        <TouchableOpacity
           style={styles.ctaButton}
           onPress={() => (navigation as any).navigate('Courses')}
         >
@@ -108,13 +107,13 @@ export default function HomeScreen() {
           Join hundreds of learners who have transformed their skills and careers with our training programs.
         </Text>
         <View style={styles.ctaButtons}>
-          <TouchableOpacity 
+          <TouchableOpacity
             style={[styles.ctaButton, styles.secondaryButton]}
             onPress={() => (navigation as any).navigate('Quote')}
           >
             <Text style={[styles.ctaButtonText, styles.secondaryButtonText]}>Get a Quote</Text>
           </TouchableOpacity>
-          <TouchableOpacity 
+          <TouchableOpacity
             style={styles.ctaButton}
             onPress={() => (navigation as any).navigate('Contact')}
           >

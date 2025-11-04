@@ -5,7 +5,6 @@ import {
   ScrollView,
   TouchableOpacity,
   StyleSheet,
-  Alert,
   Linking
 } from 'react-native';
 import { useRoute, useNavigation } from '@react-navigation/native';
@@ -109,7 +108,7 @@ export default function ServiceDetailScreen() {
     return (
       <View style={styles.container}>
         <Text style={styles.errorText}>Service not found</Text>
-        <TouchableOpacity 
+        <TouchableOpacity
           style={styles.backButton}
           onPress={() => navigation.goBack()}
         >
@@ -168,7 +167,7 @@ export default function ServiceDetailScreen() {
 
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>Quick Action</Text>
-          <TouchableOpacity 
+          <TouchableOpacity
             style={styles.phoneButton}
             onPress={makePhoneCall}
           >
@@ -178,15 +177,15 @@ export default function ServiceDetailScreen() {
         </View>
 
         <View style={styles.actionsContainer}>
-          <TouchableOpacity 
-            style={[styles.enrollButton, { backgroundColor: serviceInfo.color }]} 
+          <TouchableOpacity
+            style={[styles.enrollButton, { backgroundColor: serviceInfo.color }]}
             onPress={handleEnroll}
           >
             <Ionicons name="school" size={20} color="white" />
             <Text style={styles.enrollButtonText}>Enroll Now</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity 
+          <TouchableOpacity
             style={styles.contactButton}
             onPress={handleContact}
           >
@@ -195,7 +194,7 @@ export default function ServiceDetailScreen() {
           </TouchableOpacity>
         </View>
 
-        <TouchableOpacity 
+        <TouchableOpacity
           style={styles.backButton}
           onPress={() => navigation.goBack()}
         >
