@@ -1,3 +1,10 @@
+{/* CODE ATTRIBUTION
+TITLE: React Router DOM – Basic Routing Example
+AUTHOR: React Training / React Router Documentation
+DATE ACCESSED: 31 October 2025
+VERSION: React Router DOM v7 Routing Setup
+AVAILABLE AT: https://reactrouter.com/en/main/start/tutorial
+*/}
 import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';

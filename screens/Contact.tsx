@@ -1,3 +1,10 @@
+{/* CODE ATTRIBUTION
+TITLE: JavaScript Checkbox Form Handling and Array Methods
+AUTHOR: W3Schools Online Web Tutorials
+DATE ACCESSED: 31 October 2025
+VERSION: Example adapted from JavaScript Checkbox and Array reduce() tutorials
+AVAILABLE AT: https://www.w3schools.com/jsref/jsref_reduce.asp
+*/}
 import React from 'react';
 import { Ionicons } from '@expo/vector-icons';
 import {
